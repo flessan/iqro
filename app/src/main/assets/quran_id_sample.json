@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "status": "prototype-sample-only",
+  "arabicTextSource": {
+    "name": "QuranEnc.com",
+    "url": "https://quranenc.com/id/browse/indonesian_affairs/96"
+  },
+  "translation": {
+    "title": "Terjemahan Berbahasa Indonesia - Kementerian Agama",
+    "publisher": "Kementerian Agama Republik Indonesia",
+    "sourceName": "QuranEnc.com",
+    "sourceUrl": "https://quranenc.com/id/browse/indonesian_affairs/96",
+    "translationId": "indonesian_affairs",
+    "version": "1.0.1",
+    "lastUpdated": "2025-06-23 10:58:32",
+    "transcript": "Translation Info:\n#---------------------------\n# Translation of the meanings of the Noble Qur'an\n# Language: Indonesian\n# Translation ID: indonesian_affairs\n# Source: https://quranenc.com\n# URL: https://quranenc.com/en/browse/indonesian_affairs\n# Last update: 2025-06-23 10:58:32 (v1.0.1-csv.1)\n# Check for updates: https://quranenc.com/check/indonesian_affairs/v1.0.1-csv.1\n# PLEASE DON'T REMOVE THIS IMPORTANT INFORMATION!\n#---------------------------"
+  },
+  "ayahs": [
+    {
+      "surahNumber": 96,
+      "surahName": "Al-'Alaq",
+      "ayahNumber": 1,
+      "arabicText": "ٱقۡرَأۡ بِٱسْمِ رَبِّكَ ٱلَّذِي خَلَقَ",
+      "translation": "Bacalah dengan (menyebut) nama Tuhanmu yang menciptakan."
+    }
+  ]
+}
