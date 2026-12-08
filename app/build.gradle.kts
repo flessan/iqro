@@ -16,11 +16,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.daklok.biblelockscreen"
+        applicationId = "id.flessan.iqro"
         minSdk = 24
         targetSdk = 36
-        versionCode = 16
-        versionName = "2.4"
+        versionCode = 1
+        versionName = "0.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
