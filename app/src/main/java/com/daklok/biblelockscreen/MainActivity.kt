@@ -99,7 +99,7 @@ import coil.size.Precision
 import coil.request.CachePolicy
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
-import com.daklok.biblelockscreen.ui.theme.BibleLockScreenTheme
+import com.daklok.biblelockscreen.ui.theme.IqroTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -124,80 +124,13 @@ data class AppNotification(
 )
 
 class MainActivity : ComponentActivity() {
-    private lateinit var screenOffReceiver: ScreenOffReceiver
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Installs a crash handler and detects + logs whether the previous
-        // session ended cleanly or was killed by the system / crashed.
-        AppLogger.installCrashHandler(this)
-        AppLogger.onAppStart(this)
-
-        // Register screen-off receiver dynamically (required for ACTION_SCREEN_OFF on API 26+)
-        screenOffReceiver = ScreenOffReceiver()
-        registerReceiver(screenOffReceiver, IntentFilter(Intent.ACTION_SCREEN_OFF))
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-                requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 101)
-            }
-        }
 
         setContent {
-            val context = LocalContext.current
-            val prefs = remember { context.getSharedPreferences("bible_app_prefs", Context.MODE_PRIVATE) }
-
-
-            var themeMode by remember { mutableIntStateOf(prefs.getInt("theme_mode", 0)) } // 0=System, 1=Light, 2=Dark
-            var useDynamicColor by remember { mutableStateOf(prefs.getBoolean("use_dynamic_color", false)) }
-
-            val darkTheme = when (themeMode) {
-                1 -> false
-                2 -> true
-
-                else -> isSystemInDarkTheme()
+            IqroTheme {
+                IqroHomeScreen()
             }
-
-            BibleLockScreenTheme(darkTheme = darkTheme, dynamicColor = useDynamicColor) {
-                MainScreen(
-                    themeMode = themeMode,
-
-                    useDynamicColor = useDynamicColor,
-                    onThemeChange = { newMode ->
-                        themeMode = newMode
-                        prefs.edit().putInt("theme_mode", newMode).apply()
-                    },
-
-                    onDynamicColorChange = { useDynamic ->
-                        useDynamicColor = useDynamic
-                        prefs.edit().putBoolean("use_dynamic_color", useDynamic).apply()
-                    }
-
-                )
-            }
-        }
-    }
-
-    override fun onStop() {
-        super.onStop()
-        // Refresh the "last known alive" timestamp so that if the process
-        // gets killed while backgrounded, the next launch can report
-        // roughly how long ago that happened.
-        AppLogger.heartbeat(this)
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        try { unregisterReceiver(screenOffReceiver) } catch (e: Exception) { /* already unregistered */ }
-
-        if (isFinishing) {
-            // A real, user-initiated close (back/swipe from recents) — mark
-            // this session as having shut down cleanly.
-            AppLogger.onAppCleanExit(this)
-        } else {
-            // Being torn down for a config change / process recreation, not
-            // an actual close — don't clear the "session open" flag.
-            AppLogger.onAppConfigChangeDestroy(this)
         }
     }
 }
