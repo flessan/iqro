@@ -1,6 +1,8 @@
 package com.daklok.biblelockscreen
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -68,6 +70,8 @@ fun IqroHomeScreen() {
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
+    val currentAyah = ayah
+
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = MaterialTheme.colorScheme.background
@@ -75,6 +79,7 @@ fun IqroHomeScreen() {
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp, vertical = 28.dp),
             verticalArrangement = Arrangement.spacedBy(22.dp)
         ) {
@@ -114,7 +119,7 @@ fun IqroHomeScreen() {
                 )
             }
 
-            if (ayah == null) {
+            if (currentAyah == null) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(
@@ -146,12 +151,12 @@ fun IqroHomeScreen() {
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "${ayah!!.surahName} · ${ayah!!.surahNumber}:${ayah!!.ayahNumber}",
+                            text = "${currentAyah.surahName} · ${currentAyah.surahNumber}:${currentAyah.ayahNumber}",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold
                         )
                         Text(
-                            text = ayah!!.arabicText,
+                            text = currentAyah.arabicText,
                             modifier = Modifier.fillMaxWidth(),
                             style = TextStyle(
                                 fontFamily = FontFamily.Serif,
@@ -164,7 +169,7 @@ fun IqroHomeScreen() {
                         )
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         Text(
-                            text = ayah!!.translation,
+                            text = currentAyah.translation,
                             style = MaterialTheme.typography.bodyLarge,
                             lineHeight = 28.sp
                         )
@@ -204,7 +209,7 @@ fun IqroHomeScreen() {
                         )
                     }
                 }
-            } else if (ayah != null) {
+            } else if (currentAyah != null) {
                 Button(
                     onClick = {
                         DailyReadingManager.markCompleted(context)
@@ -224,7 +229,7 @@ fun IqroHomeScreen() {
                 }
             }
 
-            Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = "Konfirmasi ini berdasarkan kejujuran pengguna. iqro tidak memverifikasi atau merekam aktivitas membaca.",
                 style = MaterialTheme.typography.labelSmall,
