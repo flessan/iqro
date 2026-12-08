@@ -10,7 +10,7 @@ android {
         includeInBundle = false
     }
 
-    namespace = "com.daklok.biblelockscreen"
+    namespace = "com.daklok.biblelockscreen" // Temporary: inherited Kotlin sources still use this namespace.
     compileSdk {
         version = release(36)
     }
