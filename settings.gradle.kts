@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "BibleLockScreen"
+rootProject.name = "iqro"
 include(":app")
