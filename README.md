@@ -16,19 +16,26 @@ The intention is to create a quiet moment with the Qur'an, not another productiv
 
 Confirmation is based on the user's honesty. iqro does not claim to detect, measure, or prove that someone has actually read an ayah.
 
+## Current Android prototype
+
+The launcher now opens a reading-first screen with one bundled sample, **Al-'Alaq 96:1**. The user can confirm completion, and that confirmation is stored locally against the device's current calendar date.
+
+The bundled dataset intentionally contains only one sample ayah. It is not the complete Qur'an dataset, and therefore the current build repeats the same sample. The provider is structured to select one entry from a larger local dataset once a complete, reviewed dataset is added.
+
+The prototype does **not** yet show automatically when the device is first unlocked, block other apps, or replace Android's system lock screen.
+
 ## Project status
 
 **Early adaptation. Not ready for daily use yet.**
 
-This repository is currently being adapted from [DaKlok/BibleLockScreen](https://github.com/DaKlok/BibleLockScreen). The inherited codebase contains a daily verse wallpaper workflow; that workflow is not the intended core experience of iqro and will be reviewed, reused selectively, or removed as the Android implementation evolves.
+This repository is currently being adapted from [DaKlok/BibleLockScreen](https://github.com/DaKlok/BibleLockScreen). The inherited codebase contains a daily verse wallpaper workflow; that workflow is no longer part of the launcher experience and will be removed or reused selectively as the Android implementation evolves.
 
-Planned work:
-
-- [ ] Replace the inherited Bible-specific identity and terminology.
-- [ ] Introduce a Qur'an-specific local data model and provider.
-- [ ] Select and document trustworthy Arabic text and Indonesian translation sources, including their reuse terms.
-- [ ] Build the single-ayah daily reading screen.
-- [ ] Add a reliable local-day completion state.
+- [x] Replace the launcher screen with a one-ayah reading experience.
+- [x] Add a local Quran data model and daily ayah provider.
+- [x] Add a local-calendar completion state.
+- [x] Document the source and reuse terms for the initial Indonesian translation sample.
+- [ ] Replace remaining Bible-specific legacy source files and internal package names.
+- [ ] Add a complete, reviewed offline Qur'an dataset.
 - [ ] Prototype the Android reading gate with clear permissions and an emergency bypass.
 - [ ] Test behavior across Android versions and device manufacturers.
 
@@ -44,9 +51,15 @@ Android is the first target. Linux, Windows, and macOS are future platform targe
 
 ## Development
 
-The Android application is built with Kotlin, Jetpack Compose, and Material 3.
+The Android application uses Kotlin, Jetpack Compose, and Material 3.
 
-The inherited Android application ID and internal package names are temporary and will be migrated in a dedicated change before distributing iqro builds. Do not publish the current fork as an iqro release.
+The installable application ID is `id.flessan.iqro`. The Gradle namespace and some internal Kotlin package names still use the upstream namespace temporarily so inherited source files remain buildable during the migration. Do not publish a release until that cleanup and a full Android build are complete.
+
+## Quran data and attribution
+
+The current sample uses the Indonesian Ministry of Religious Affairs translation distributed through QuranEnc.com, translation ID `indonesian_affairs`, version `1.0.1`. Its required transcript and source details are kept inside the bundled JSON asset. See [docs/QURAN_DATA.md](docs/QURAN_DATA.md).
+
+The source's terms prohibit modifying the translation and require publisher/source credit, the version number, transcript information, and ongoing updates. See the [QuranEnc terms](https://quranenc.com/id/home/about/terms-of-use).
 
 ## Upstream and attribution
 
@@ -58,4 +71,4 @@ iqro is not affiliated with or endorsed by the upstream project's developer.
 
 ## License
 
-The project currently retains the upstream Apache License 2.0 terms for the inherited code. New contributions should preserve applicable upstream notices and clearly mark modified inherited files as required by the license. Quran text and translation assets may carry separate terms and will be documented individually before being bundled.
+The project currently retains the upstream Apache License 2.0 terms for the inherited code. New contributions should preserve applicable upstream notices and clearly mark modified inherited files as required by the license. Quran text and translation assets may carry separate terms and are documented individually.
