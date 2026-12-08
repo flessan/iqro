@@ -1,5 +1,11 @@
 # Product scope
 
+## Current prototype status
+
+The Android launcher opens a reading-first screen with one locally bundled sample ayah (Al-'Alaq 96:1). The user can voluntarily confirm completion; the date is stored locally using the device's local calendar date. The data provider can select one ayah from a larger bundled dataset, but the current asset contains only one sample.
+
+The Android reading gate, automatic first-unlock detection, emergency bypass, and full Qur'an dataset are not implemented yet.
+
 ## Purpose
 
 Create a small, respectful interruption that invites the user to read one ayah before beginning ordinary device use each day.
